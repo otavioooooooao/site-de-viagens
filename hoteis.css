@@ -1,0 +1,313 @@
+/* --- RESET GLOBAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #0d1b2a; /* Cor de segurança caso as imagens demorem a carregar */
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* --- CABEÇALHO (HEADER MANTIDO IGUAL AO INDEX) --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(0, 0, 0, 0.2); /* Deixa o menu levemente escurecido sobre o mar */
+    position: absolute; /* Faz o header flutuar por cima da imagem do mar */
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.logo img {
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.menu-links {
+    display: flex;
+    gap: 35px;
+}
+
+.menu-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 300;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.btn-conta {
+    background-color: #fca311;
+    color: #000000;
+    text-decoration: none;
+    padding: 10px 45px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.carrinho img {
+    width: 30px;
+    height: auto;
+    display: block;
+}
+
+/* --- SEÇÃO 1: FUNDO DO MAR (TOPO) --- */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2)), 
+                url('img/fud.png') no-repeat center center;
+    background-size: cover;
+    height: 380px; /* Altura ideal para exibir a faixa do mar antes do corte amarelo */
+    width: 100%;
+}
+
+/* --- SEÇÃO 2: A FAIXA AMARELA DOS HOTÉIS --- */
+.hoteis-section {
+    background-color: #fca311; /* Cor amarela/laranja idêntica ao padrão da marca */
+    width: 100%;
+    padding: 60px 40px 100px 60px;
+}
+
+.hoteis-content {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+/* Título principal alinhado à esquerda ocupando espaço lateral lateral */
+h1 {
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1.2;
+    max-width: 380px; /* Faz o texto quebrar em linhas perfeitamente como no desenho */
+    text-align: left;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    margin-top: 40px;
+}
+
+/* Container que segura os blocos de hotéis */
+.container-cards {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    padding-top: 20px;
+}
+
+/* --- OS CARDS DE HOTÉIS --- */
+.card-hotel {
+    background-color: #f5f5f5;
+    border-radius: 18px;
+    width: 250px;
+    overflow: hidden;
+    box-shadow: 0px 12px 25px rgba(0, 0, 0, 0.2);
+    color: #333333;
+}
+
+/* Efeito de assimetria: faz o primeiro card ficar um pouco mais abaixo do segundo */
+.container-cards .card-hotel:nth-child(1) {
+    margin-top: 80px;
+}
+
+.card-hotel img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 15px;
+}
+
+.card-hotel h2 {
+    font-size: 22px;
+    font-weight: 400;
+    color: #222222;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.card-hotel p {
+    font-size: 16px;
+    color: #444444;
+    margin-bottom: 6px;
+    font-weight: 400;
+}
+
+/* Container do link de Detalhes */
+.datalhe_1_hotel {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+/* Botão de detalhes arredondado em tom azul-piscina */
+.datalhe_1_hotel a {
+    background-color: #00bbc9;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.datalhe_1_hotel a:hover {
+    background-color: #00a3b0;
+}
+
+
+/* ==========================================================================
+   SUAS ANIMAÇÕES ORIGINAIS REFERENCIAIS (MANTIDAS INTÁCTAS NO FINAL)
+   ========================================================================== */
+
+.animar-impacto {
+    animation: revealZoom 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes revealZoom {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(1.15);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+    }
+}
+
+body {
+    animation: revealZoomCompleto 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes revealZoomCompleto {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+    }
+}
+
+header {
+    animation: flutuarMenu 4s ease-in-out infinite alternate;
+}
+
+@keyframes flutuarMenu {
+    0% {
+        top: 0;
+    }
+    100% {
+        top: 8px;
+    }
+}
+
+@media (max-width: 1024px) {
+    header {
+        padding: 20px 30px;
+    }
+
+    .hoteis-section {
+        padding: 40px 30px;
+    }
+
+    h1 {
+        font-size: 38px;
+        max-width: 100%;
+    }
+
+    .container-cards {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        position: relative;
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .menu-links {
+        gap: 20px;
+    }
+
+    .menu-links a {
+        font-size: 18px;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .btn-conta {
+        padding: 8px 30px;
+        font-size: 18px;
+    }
+
+    .hero-section {
+        height: 250px;
+    }
+
+    .hoteis-section {
+        padding: 40px 20px;
+    }
+
+    .hoteis-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    h1 {
+        font-size: 32px;
+        text-align: center;
+        margin-top: 0;
+        max-width: 100%;
+    }
+
+    .container-cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        padding-top: 0;
+        width: 100%;
+    }
+
+    .card-hotel {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .container-cards .card-hotel:nth-child(1) {
+        margin-top: 0;
+    }
+}

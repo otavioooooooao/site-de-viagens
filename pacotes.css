@@ -1,0 +1,320 @@
+/* --- RESET GLOBAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #0c355a; /* Cor azul escura da parte inferior */
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- CABEÇALHO (HEADER) --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(0, 0, 0, 0.2);
+    position: absolute; /* Faz o menu flutuar sobre o mar */
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.logo img {
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.menu-links {
+    display: flex;
+    gap: 35px;
+}
+
+.menu-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 300;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.btn-conta {
+    background-color: #fca311;
+    color: #000000;
+    text-decoration: none;
+    padding: 10px 45px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.carrinho img {
+    width: 30px;
+    height: auto;
+    display: block;
+}
+
+/* --- SEÇÕES DE FUNDO --- */
+
+/* 1. Imagem do Mar no Topo */
+.topo-mar {
+    background: url('img/fud.png') no-repeat center center;
+    background-size: cover;
+    height: 340px; 
+    width: 100%;
+}
+
+/* 2. Faixa Amarela do Meio */
+.faixa-amarela {
+    background-color: #fca311;
+    width: 100%;
+    padding: 50px 60px;
+}
+
+.container-titulo {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #ffffff;
+    font-size: 45px;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+/* 3. Seção Azul Inferior */
+.secao-azul {
+    background-color: #0c355a;
+    width: 100%;
+    padding: 0 60px 100px 60px;
+}
+
+/* --- SEÇÃO DOS CARDS (EFEITO ESCADINHA) --- */
+.container-cards {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Configuração Base dos Cards */
+.card-pacote {
+    background-color: #eeeeee;
+    border-radius: 20px;
+    width: 260px;
+    overflow: hidden;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Margem negativa que faz o efeito de subir pelas faixas */
+.card-baixo {
+    margin-top: -40px; /* Invade um pouco a faixa amarela */
+}
+
+.card-alto {
+    margin-top: -160px; /* Sobe bastante, invadindo a área do mar */
+}
+
+/* Imagens dos destinos */
+.card-pacote img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+/* Textos internos do card */
+.card-conteudo {
+    padding: 20px 15px;
+    color: #333333;
+}
+
+.card-conteudo h2 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.card-conteudo p {
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: #444444;
+}
+
+/* Alinhamento do valor e botão */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.valor {
+    font-size: 16px;
+    color: #333333;
+}
+
+/* Botão Detalhes (Verde Água) */
+.btn-detalhes {
+    background-color: #00bbc9;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-left: 2px;
+}
+
+.btn-detalhes:hover {
+    background-color: #009ca7;
+}
+
+.btn-detalhes:active {
+    transform: scale(0.95);
+}
+
+
+/* ==========================================================================
+   BLOCO DE ANIMAÇÕES CORRIGIDO
+   ========================================================================== */
+
+/* Animação de impacto caso use em elementos separados */
+.animar-impacto {
+    animation: revealZoom 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes revealZoom {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(1.15);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+    }
+}
+
+/* Aplicando o efeito direto na estrutura da página inteira */
+body {
+    animation: revealZoomCompleto 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes revealZoomCompleto {
+    0% {
+        opacity: 0;
+        filter: blur(10px);                    /* Começa tudo embaçado */
+        transform: scale(1.05);                /* Um zoom sutil (escala 2x quebra o layout do navegador) */
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);                       /* Limpa o desfoque */
+        transform: scale(1);                   /* Volta ao tamanho real do site */
+    }
+}
+
+/* Animação do Header usando a propriedade 'top' para não bugar com o zoom do body */
+header {
+    animation: flutuarMenu 4s ease-in-out infinite alternate;
+}
+
+@keyframes flutuarMenu {
+    0% {
+        top: 0; /* Posição colado no topo */
+    }
+    100% {
+        top: 8px; /* Desce 8 pixels flutuando continuamente */
+    }
+}
+
+@media (max-width: 1024px) {
+    header {
+        padding: 20px 30px;
+    }
+
+    .faixa-amarela,
+    .secao-azul {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .container-cards {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        position: relative;
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .menu-links {
+        gap: 20px;
+    }
+
+    .menu-links a {
+        font-size: 18px;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .btn-conta {
+        padding: 8px 30px;
+        font-size: 18px;
+    }
+
+    h1 {
+        font-size: 32px;
+        text-align: center;
+    }
+
+    .faixa-amarela {
+        padding: 40px 20px;
+    }
+
+    .secao-azul {
+        padding: 40px 20px 60px 20px;
+    }
+
+    .container-cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .card-pacote {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .card-baixo, 
+    .card-alto {
+        margin-top: 0;
+    }
+}

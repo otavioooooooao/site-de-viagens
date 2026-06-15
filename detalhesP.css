@@ -1,0 +1,322 @@
+/* --- RESET GLOBAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f4f5f7; /* Cor de fundo cinza bem claro como na imagem */
+    color: #1a2f4c; /* Tom de azul escuro para os textos do título */
+    min-height: 100vh;
+    padding: 50px 80px;
+}
+
+/* --- CABEÇALHO (HEADER) --- */
+.detalhes-header {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin-bottom: 50px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Tag Retangular Laranja com Escrita Branca "Passagens" */
+.tag-passagens {
+    background-color: #fca311;
+    color: #ffffff;
+    font-size: 38px;
+    font-weight: 400;
+    padding: 15px 35px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.titulo-oferta h1 {
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+.titulo-oferta .local-nome {
+    display: block;
+    font-weight: 400;
+}
+
+/* --- CONTAINER PRINCIPAL (GRID/FLEX COLUNAS) --- */
+.detalhes-container {
+    display: flex;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+/* Coluna da Esquerda (Voos) ocupa mais espaço */
+.coluna-voos {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Coluna da Direita (Preço) ocupa espaço fixo lateral */
+.coluna-preco {
+    flex: 1;
+}
+
+/* --- CARDS PADRÃO (BORDAS FINAS AZUIS) --- */
+.card-voo, .card-preco {
+    background-color: #ffffff;
+    border: 1px solid #b0c4de; /* Borda fina azulada sutil igual ao wireframe */
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.02);
+    position: relative;
+}
+
+/* --- DETALHES DO CARD DE VOO --- */
+.voo-linha-topo {
+    font-size: 24px;
+    color: #333333;
+    margin-bottom: 25px;
+}
+
+.voo-titulo {
+    font-weight: 300;
+    margin-right: 10px;
+}
+
+.voo-data {
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.voo-infos {
+    display: flex;
+    gap: 50px; /* Alinha os textos "sai", "chega" e "bagagens" horizontalmente */
+}
+
+.voo-infos p {
+    font-size: 20px;
+    color: #333333;
+    font-weight: 300;
+}
+
+/* Destaque sutil pedido na palavra 'sai:' na imagem */
+.voo-infos p strong {
+    font-weight: bold;
+    color: #000000;
+}
+
+/* Indicador de Ícones posicionado na parte inferior direita do bloco */
+.voo-icones {
+    position: absolute;
+    bottom: 25px;
+    right: 40px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #222222;
+}
+
+/* --- DETALHES DO CARD DE PREÇO --- */
+.card-preco {
+    display: flex;
+    flex-direction: column;
+    min-height: 395px; /* Alinha a altura combinada dos dois blocos da esquerda */
+    padding: 30px 25px;
+}
+
+.card-preco h3 {
+    font-size: 24px;
+    font-weight: 300;
+    color: #333333;
+    margin-bottom: 35px;
+}
+
+.preco-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    color: #333333;
+    margin-bottom: 35px;
+    font-weight: 300;
+}
+
+/* Linha com quebra de texto para taxas */
+.preco-linha.taxas {
+    align-items: flex-start;
+}
+
+.preco-moeda {
+    font-size: 22px;
+    font-weight: 400;
+    color: #000000;
+    margin-right: 30px;
+}
+
+/* Botão Selecionar Laranja na Base do Card */
+.btn-container {
+    margin-top: auto; /* Empurra o botão sempre para o final da caixa */
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.btn-selecionar {
+    background-color: #fca311;
+    color: #ffffff;
+    border: none;
+    padding: 12px 45px;
+    font-size: 22px;
+    font-weight: 400;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    max-width: 220px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-selecionar:hover {
+    background-color: #e5920f;
+}
+
+.btn-selecionar:active {
+    transform: scale(0.98);
+}
+
+
+/* ==========================================================================
+   SUA ANIMAÇÃO PADRÃO DE ENTRADA (MANTIDA EM TODOS OS ARQUIVOS)
+   ========================================================================== */
+body {
+    animation: revealZoomCompleto 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes revealZoomCompleto {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 1024px) {
+    body {
+        padding: 30px 20px;
+    }
+
+    .detalhes-header,
+    .detalhes-container {
+        max-width: 100%;
+        text-align: center;
+        align-items: center;
+    }
+
+    .tag-passagens {
+        font-size: 28px;
+        padding: 10px 25px;
+    }
+
+    .titulo-oferta h1 {
+        font-size: 32px;
+    }
+
+    .detalhes-container {
+        gap: 20px;
+    }
+
+    .voo-infos {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .detalhes-header {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .detalhes-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .coluna-voos,
+    .coluna-preco {
+        width: 100%;
+    }
+
+    .card-voo {
+        padding: 20px;
+    }
+
+    .voo-linha-topo {
+        font-size: 20px;
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .voo-infos {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 40px;
+    }
+
+    .voo-infos p {
+        font-size: 18px;
+    }
+
+    .voo-icones {
+        bottom: 20px;
+        right: 20px;
+        font-size: 18px;
+    }
+
+    .card-preco {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .card-preco h3 {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .preco-linha {
+        margin-bottom: 20px;
+        font-size: 18px;
+    }
+
+    .preco-moeda {
+        font-size: 20px;
+        margin-right: 0;
+    }
+
+    .btn-container {
+        margin-top: 10px;
+    }
+
+    .btn-selecionar {
+        max-width: 100%;
+        font-size: 20px;
+    }
+}

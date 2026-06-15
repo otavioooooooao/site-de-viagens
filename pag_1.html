@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Conta - Explora Mundo</title>
+</head>
+<style>
+    @import url(pag_1.css);
+</style>
+
+<body class="animar-impacto">
+    <main class="container-cadastro">
+        <div class="card-cadastro">
+            <h1>Criar conta</h1>
+
+            <form action="index.html" method="POST">
+                <div class="input-group">
+                    <label for="nome">Nome completo:</label>
+                    <input type="text" name="nome" id="nome" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="tel"> Telefone:</label>
+                    <input type="tel" name="tel" id="tel" placeholder="(00)0 0000-0000" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="cpf">CPF:</label>
+                    <input type="text" name="cpf" id="cpf" placeholder="000.000.000-00" required>
+                </div>
+
+                <button type="submit" class="btn-criar">Criar</button>
+            </form>
+        </div>
+    </main>
+</body>
+
+</html>
